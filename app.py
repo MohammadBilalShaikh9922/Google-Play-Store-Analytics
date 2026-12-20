@@ -415,15 +415,62 @@ with st.sidebar:
 
 if apps_file is None or reviews_file is None:
 
+    
     st.markdown("""
     <div style="
-        background:linear-gradient(145deg,#122219,#0c1510);
-        border:1px solid #31583d;
-        border-radius:18px;
-        padding:35px;
-        text-align:center;
-        margin-top:20px;
+        text-align: center;
+        padding: 55px 25px;
+        margin: 25px 0;
+        background: linear-gradient(145deg, #0b1710, #101e15);
+        border: 1px solid rgba(101, 233, 144, 0.20);
+        border-radius: 20px;
     ">
+    
+        <div style="
+            font-size: 55px;
+            margin-bottom: 18px;
+        ">
+            📊
+        </div>
+    
+        <h2 style="
+            color: #eaffef;
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        ">
+            Welcome to AppMarket Intelligence
+        </h2>
+    
+        <p style="
+            color: #a9c3af;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        ">
+            Upload both Google Play Store CSV datasets from the sidebar
+            to activate your analytics workspace and discover meaningful
+            market insights.
+        </p>
+    
+        <div style="
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 18px;
+            border-radius: 30px;
+            background: rgba(101, 233, 144, 0.08);
+            border: 1px solid rgba(101, 233, 144, 0.20);
+            color: #65e990;
+            font-size: 12px;
+            font-weight: 600;
+        ">
+            ● WAITING FOR DATASETS
+        </div>
+    
+    </div>
+    """, unsafe_allow_html=True)
+
 
         <div style="font-size:45px;">📊</div>
 
