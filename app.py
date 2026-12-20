@@ -416,7 +416,7 @@ with st.sidebar:
 if apps_file is None or reviews_file is None:
 
     
-    st.markdown("""
+    st.html("""
     <div style="
         text-align: center;
         padding: 55px 25px;
@@ -469,7 +469,7 @@ if apps_file is None or reviews_file is None:
         </div>
     
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
 
         <div style="font-size:45px;">📊</div>
