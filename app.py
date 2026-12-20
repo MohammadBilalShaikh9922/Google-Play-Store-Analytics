@@ -2,13 +2,13 @@
 # ============================================================
 # APPMARKET INTELLIGENCE
 # Google Play Store Market & Sentiment Analytics
+# Version 3.0.0
 # ============================================================
 
 import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.express as px
-import plotly.graph_objects as go
 import io
 
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
@@ -109,13 +109,6 @@ html, body, [class*="css"] {
     margin: 22px 0 12px;
 }
 
-.metric-card {
-    background: linear-gradient(145deg,#14251a,#0d1711);
-    border: 1px solid #294d36;
-    border-radius: 15px;
-    padding: 17px;
-}
-
 div[data-testid="stMetric"] {
     background: linear-gradient(145deg,#14251a,#0d1711);
     border: 1px solid #294d36;
@@ -164,15 +157,6 @@ div[data-testid="stMetricValue"] {
     color: white;
 }
 
-.stTextInput input, .stSelectbox div[data-baseweb="select"] {
-    border-radius: 9px;
-}
-
-div[data-testid="stDataFrame"] {
-    border: 1px solid #294d36;
-    border-radius: 12px;
-}
-
 hr {
     border-color: #263d2c;
 }
@@ -180,7 +164,6 @@ hr {
 h1,h2,h3 {
     font-family: 'Space Grotesk',sans-serif;
 }
-
 </style>
 """, unsafe_allow_html=True)
 
@@ -190,7 +173,6 @@ h1,h2,h3 {
 # ============================================================
 
 def format_number(number):
-
     if pd.isna(number):
         return "N/A"
 
@@ -207,40 +189,150 @@ def format_number(number):
 
 
 def classify_sentiment(score):
-
     if score >= 0.05:
         return "Positive"
-
     if score <= -0.05:
         return "Negative"
-
     return "Neutral"
 
 
 def style_chart(fig, height=400):
-
     fig.update_layout(
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(
-            family="DM Sans",
-            color="#c6d9cc"
-        ),
+        font=dict(family="DM Sans", color="#c6d9cc"),
         title_font=dict(
             family="Space Grotesk",
             size=18,
             color="#eaffef"
         ),
         height=height,
-        margin=dict(l=20,r=20,t=60,b=25),
+        margin=dict(l=20, r=20, t=60, b=25),
         hoverlabel=dict(
             bgcolor="#14251a",
             font_color="#eaffef"
         )
     )
-
     return fig
+
+
+# ============================================================
+# SAMPLE DATA GENERATOR
+# ============================================================
+
+@st.cache_data(show_spinner=False)
+def create_sample_data():
+
+    sample_apps = [
+        ("FitTrack Pro", "HEALTH_AND_FITNESS", 4.7, 125000, 5000000, 0, "Free"),
+        ("Money Manager", "FINANCE", 4.5, 98000, 2000000, 2.99, "Paid"),
+        ("Photo Studio", "PHOTOGRAPHY", 4.2, 210000, 10000000, 0, "Free"),
+        ("LearnHub", "EDUCATION", 4.6, 175000, 5000000, 0, "Free"),
+        ("TravelMate", "TRAVEL_AND_LOCAL", 3.9, 45000, 1000000, 1.99, "Paid"),
+        ("Food Express", "FOOD_AND_DRINK", 4.1, 85000, 5000000, 0, "Free"),
+        ("Puzzle World", "GAME", 4.4, 350000, 50000000, 0, "Free"),
+        ("Secure Vault", "TOOLS", 4.8, 75000, 1000000, 3.99, "Paid"),
+        ("Daily News", "NEWS_AND_MAGAZINES", 3.8, 62000, 2000000, 0, "Free"),
+        ("Music Flow", "MUSIC_AND_AUDIO", 4.3, 190000, 10000000, 0, "Free"),
+        ("Home Design 3D", "HOUSE_AND_HOME", 4.2, 48000, 1000000, 2.49, "Paid"),
+        ("Quick Notes", "PRODUCTIVITY", 4.6, 145000, 5000000, 0, "Free"),
+        ("Kids Learning", "FAMILY", 4.5, 92000, 2000000, 0, "Free"),
+        ("Weather Now", "WEATHER", 4.0, 67000, 1000000, 0, "Free"),
+        ("Business Planner", "BUSINESS", 4.1, 32000, 500000, 4.99, "Paid"),
+        ("Social Connect", "SOCIAL", 3.7, 280000, 10000000, 0, "Free"),
+        ("Language Master", "EDUCATION", 4.7, 115000, 5000000, 1.99, "Paid"),
+        ("Fitness Coach", "HEALTH_AND_FITNESS", 4.4, 88000, 2000000, 0, "Free"),
+        ("Shopping Central", "SHOPPING", 4.0, 155000, 5000000, 0, "Free"),
+        ("Smart Scanner", "TOOLS", 4.3, 72000, 1000000, 0, "Free"),
+        ("Movie Finder", "ENTERTAINMENT", 4.2, 53000, 1000000, 0, "Free"),
+        ("Task Master", "PRODUCTIVITY", 4.5, 112000, 2000000, 0, "Free"),
+        ("Photo Editor Plus", "PHOTOGRAPHY", 4.1, 230000, 10000000, 1.99, "Paid"),
+        ("City Navigator", "MAPS_AND_NAVIGATION", 3.9, 41000, 1000000, 0, "Free"),
+    ]
+
+    apps = pd.DataFrame(
+        sample_apps,
+        columns=[
+            "App", "Category", "Rating", "Reviews",
+            "Installs", "Price", "Type"
+        ]
+    )
+
+    positive_reviews = [
+        "Excellent application, very useful and easy to use!",
+        "I love this app. Great features and smooth performance.",
+        "Amazing experience. Highly recommended!",
+        "Very helpful application. Works perfectly.",
+        "Fantastic app with a clean and simple interface.",
+        "Great experience and excellent customer support.",
+        "Really useful features. I am very satisfied.",
+        "Wonderful application. It saves me a lot of time.",
+        "Brilliant design and very easy to navigate.",
+        "This app works great. I would definitely recommend it.",
+        "Very good quality and impressive performance.",
+        "I am happy with this application. Great work!"
+    ]
+
+    negative_reviews = [
+        "Very disappointing. The application crashes frequently.",
+        "Too many problems and bugs. Needs improvement.",
+        "Not working properly after the latest update.",
+        "Poor experience. The app is slow and frustrating.",
+        "I am unhappy with the performance.",
+        "The application keeps freezing. Very annoying.",
+        "Not worth the price. Expected much better.",
+        "Difficult to use and full of unnecessary problems.",
+        "The latest version is terrible.",
+        "Very slow loading. Please fix these issues.",
+        "Bad experience. I cannot recommend this app.",
+        "Features are broken and customer support is poor."
+    ]
+
+    neutral_reviews = [
+        "The application is okay but could be better.",
+        "Average experience. Some features work well.",
+        "It does the basic job. Nothing special.",
+        "The app is usable but needs more features.",
+        "Not bad, but there is room for improvement.",
+        "Performance is acceptable for everyday use.",
+        "Some features are useful while others need work.",
+        "It is a decent application overall.",
+        "The interface is simple and functionality is average.",
+        "Works as expected, although improvements are needed.",
+        "An ordinary app with standard features.",
+        "The experience is neither great nor terrible."
+    ]
+
+    review_records = []
+
+    for app_index, app_name in enumerate(apps["App"]):
+
+        for review_index in range(12):
+
+            group = (app_index + review_index) % 3
+
+            if group == 0:
+                text = positive_reviews[
+                    (app_index + review_index) % len(positive_reviews)
+                ]
+            elif group == 1:
+                text = negative_reviews[
+                    (app_index + review_index) % len(negative_reviews)
+                ]
+            else:
+                text = neutral_reviews[
+                    (app_index + review_index) % len(neutral_reviews)
+                ]
+
+            review_records.append({
+                "App": app_name,
+                "Translated_Review": text
+            })
+
+    reviews = pd.DataFrame(review_records)
+
+    return apps, reviews
 
 
 # ============================================================
@@ -257,7 +349,6 @@ def load_apps(file_bytes):
     )
 
     required = ["App", "Category", "Reviews", "Installs", "Price"]
-
     missing = [col for col in required if col not in df.columns]
 
     if missing:
@@ -278,10 +369,7 @@ def load_apps(file_bytes):
         df["Rating"], errors="coerce"
     )
 
-    df.loc[
-        ~df["Rating"].between(1,5),
-        "Rating"
-    ] = np.nan
+    df.loc[~df["Rating"].between(1, 5), "Rating"] = np.nan
 
     df["Reviews"] = pd.to_numeric(
         df["Reviews"].astype(str).str.replace(",", "", regex=False),
@@ -309,19 +397,19 @@ def load_apps(file_bytes):
         (df["Price"] >= 0)
     ].copy()
 
+    # Correct Type handling: no ndarray passed to fillna.
     if "Type" not in df.columns:
         df["Type"] = np.where(df["Price"] > 0, "Paid", "Free")
-
-    df["Type"] = df["Type"].fillna(
-        pd.Series(
-            np.where(
-                df["Price"].astype(str).str.contains("0", regex=False),
-                "Free",
-                "Paid"
-            ),
-            index=df.index
+    else:
+        df["Type"] = df["Type"].fillna("").astype(str).str.strip()
+        invalid_type = ~df["Type"].str.lower().isin(["free", "paid"])
+        df.loc[invalid_type, "Type"] = np.where(
+            df.loc[invalid_type, "Price"] > 0,
+            "Paid",
+            "Free"
         )
-    )
+
+    df["Type"] = df["Type"].str.title()
 
     df = df.sort_values(
         "Reviews", ascending=False
@@ -342,7 +430,6 @@ def load_reviews(file_bytes):
     )
 
     required = ["App", "Translated_Review"]
-
     missing = [col for col in required if col not in df.columns]
 
     if missing:
@@ -354,14 +441,11 @@ def load_reviews(file_bytes):
     df = df.dropna(subset=["App", "Translated_Review"])
 
     df["App"] = df["App"].astype(str).str.strip()
-
     df["Translated_Review"] = (
         df["Translated_Review"].astype(str).str.strip()
     )
 
-    df = df[
-        df["Translated_Review"].str.len() > 0
-    ].copy()
+    df = df[df["Translated_Review"].str.len() > 0].copy()
 
     return df.reset_index(drop=True)
 
@@ -384,15 +468,12 @@ def calculate_sentiment(review_texts):
 st.html("""
 <div class="hero">
     <div class="hero-tag">✦ GOOGLE PLAY STORE MARKET INTELLIGENCE</div>
-
     <h1>AppMarket<span>.</span></h1>
-
     <p>
         Decode the mobile application market. Explore application
         popularity, ratings, pricing and customer sentiment.
         Turn raw data into meaningful business intelligence.
     </p>
-
     <div>
         <span class="hero-chip">✦ Market Analytics</span>
         <span class="hero-chip">◈ Sentiment Intelligence</span>
@@ -404,105 +485,117 @@ st.html("""
 
 
 # ============================================================
-# SIDEBAR
+# SIDEBAR — DATA SOURCE
 # ============================================================
 
 with st.sidebar:
 
     st.markdown("## 📱 AppMarket")
     st.caption("INTELLIGENCE WORKSPACE")
-
     st.divider()
 
-    st.markdown("### 📂 Dataset Upload")
+    st.markdown("### 🗂️ Data Source")
 
-    apps_file = st.file_uploader(
-        "Google Play Store Apps CSV",
-        type=["csv"],
-        key="apps_upload"
+    data_mode = st.radio(
+        "Choose how to explore the dashboard",
+        ["Sample Data", "Upload Your Own Data"],
+        index=0,
+        help="Sample Data opens a demonstration dashboard without uploading files."
     )
 
-    reviews_file = st.file_uploader(
-        "Google Play Store Reviews CSV",
-        type=["csv"],
-        key="reviews_upload"
-    )
+    apps_file = None
+    reviews_file = None
+
+    if data_mode == "Upload Your Own Data":
+
+        st.markdown("### 📂 Dataset Upload")
+
+        apps_file = st.file_uploader(
+            "Google Play Store Apps CSV",
+            type=["csv"],
+            key="apps_upload"
+        )
+
+        reviews_file = st.file_uploader(
+            "Google Play Store Reviews CSV",
+            type=["csv"],
+            key="reviews_upload"
+        )
+
+    else:
+        st.success("Sample dataset selected")
+        st.caption("24 demonstration applications and 288 sample reviews.")
 
     st.divider()
 
     st.markdown("### ⚙️ Workspace")
-
     st.caption("Analysis Engine")
     st.success("Ready for analysis")
-
     st.caption("Sentiment Engine")
     st.info("VADER NLP")
-
     st.caption("Dashboard Version")
-    st.write("2.0.0")
+    st.write("3.0.0")
 
     st.divider()
-
-    st.caption("APP MARKET INTELLIGENCE | DATA ANALYTICS")
+    st.caption("APPMARKET INTELLIGENCE | DATA ANALYTICS")
 
 
 # ============================================================
-# EMPTY STATE
+# LOAD SELECTED DATA
 # ============================================================
 
-if apps_file is None or reviews_file is None:
+if data_mode == "Sample Data":
 
-    st.html("""
-    <div style="
-        text-align:center;
-        padding:55px 25px;
-        margin:25px 0;
-        background:linear-gradient(145deg,#0b1710,#101e15);
-        border:1px solid rgba(101,233,144,.2);
-        border-radius:20px;
-    ">
-        <div style="font-size:55px;margin-bottom:18px;">📊</div>
+    with st.spinner("Loading AppMarket demonstration data..."):
+        apps, reviews = create_sample_data()
 
-        <h2 style="color:#eaffef;">Welcome to AppMarket Intelligence</h2>
+    demo_mode = True
 
-        <p style="
-            color:#a9c3af;
-            max-width:650px;
-            margin:auto;
-            line-height:1.8;
-        ">
-            Upload both Google Play Store CSV datasets using the sidebar
-            to activate your interactive analytics workspace.
-        </p>
+else:
 
+    if apps_file is None or reviews_file is None:
+
+        st.html("""
         <div style="
-            display:inline-block;
-            margin-top:25px;
-            padding:10px 18px;
-            border-radius:30px;
-            background:rgba(101,233,144,.08);
+            text-align:center;
+            padding:55px 25px;
+            margin:25px 0;
+            background:linear-gradient(145deg,#0b1710,#101e15);
             border:1px solid rgba(101,233,144,.2);
-            color:#65e990;
+            border-radius:20px;
         ">
-            ● WAITING FOR DATASETS
+            <div style="font-size:55px;margin-bottom:18px;">📊</div>
+            <h2 style="color:#eaffef;">Welcome to AppMarket Intelligence</h2>
+            <p style="
+                color:#a9c3af;
+                max-width:650px;
+                margin:auto;
+                line-height:1.8;
+            ">
+                Upload both Google Play Store CSV datasets using the sidebar
+                to activate your analytics workspace.
+            </p>
+            <div style="
+                display:inline-block;
+                margin-top:25px;
+                padding:10px 18px;
+                border-radius:30px;
+                background:rgba(101,233,144,.08);
+                border:1px solid rgba(101,233,144,.2);
+                color:#65e990;
+            ">
+                ● WAITING FOR DATASETS
+            </div>
         </div>
-    </div>
-    """)
+        """)
 
-    st.stop()
+        st.stop()
 
+    try:
 
-# ============================================================
-# LOAD DATA
-# ============================================================
-
-try:
-
-    with st.spinner("Preparing your analytics workspace..."):
-
-        apps = load_apps(apps_file.getvalue())
-
-        reviews = load_reviews(reviews_file.getvalue())
+        with st.spinner("Preparing your analytics workspace..."):
+            apps = load_apps(apps_file.getvalue())
+            reviews = load_reviews(reviews_file.getvalue())
 
         if apps.empty:
             st.error("No valid application records were found.")
@@ -512,28 +605,45 @@ try:
             st.error("No valid customer reviews were found.")
             st.stop()
 
-        reviews["VADER_Score"] = calculate_sentiment(
-            tuple(reviews["Translated_Review"].astype(str))
-        )
+    except Exception as error:
+        st.error(f"Unable to process datasets: {error}")
+        st.stop()
 
-        reviews["Sentiment"] = (
-            reviews["VADER_Score"].apply(classify_sentiment)
-        )
-
-except Exception as error:
-
-    st.error(f"Unable to process datasets: {error}")
-    st.stop()
+    demo_mode = False
 
 
 # ============================================================
-# INTERACTIVE FILTERS
+# SENTIMENT PROCESSING
+# ============================================================
+
+reviews["VADER_Score"] = calculate_sentiment(
+    tuple(reviews["Translated_Review"].astype(str))
+)
+
+reviews["Sentiment"] = reviews["VADER_Score"].apply(
+    classify_sentiment
+)
+
+
+# ============================================================
+# DEMO DATA NOTICE
+# ============================================================
+
+if demo_mode:
+    st.info(
+        "🎓 **DEMO DATA MODE:** You are exploring illustrative sample "
+        "applications and generated sample reviews. These are not official "
+        "Google Play Store records or real customer opinions."
+    )
+
+
+# ============================================================
+# SMART FILTERS
 # ============================================================
 
 with st.sidebar:
 
     st.divider()
-
     st.markdown("### 🎛️ Smart Filters")
 
     categories = sorted(
@@ -543,8 +653,7 @@ with st.sidebar:
     selected_categories = st.multiselect(
         "Application Categories",
         categories,
-        default=categories,
-        help="Choose one or more categories."
+        default=categories
     )
 
     app_types = sorted(
@@ -568,51 +677,35 @@ with st.sidebar:
     install_min = st.select_slider(
         "Minimum Recorded Installs",
         options=[
-            0,
-            1000,
-            10000,
-            100000,
-            1000000,
-            10000000,
-            100000000
+            0, 1000, 10000, 100000,
+            1000000, 10000000, 100000000
         ],
         value=0,
         format_func=lambda x: format_number(x)
     )
 
-    reset_filters = st.button(
-        "↺ Reset Filters",
-        use_container_width=True
-    )
-
-    if reset_filters:
+    if st.button("↺ Reset Filters", use_container_width=True):
+        for key in [
+            "Application Categories",
+            "Application Type",
+            "Minimum Rating",
+            "Minimum Recorded Installs"
+        ]:
+            st.session_state.pop(key, None)
         st.rerun()
 
-
-# Apply filters
 
 filtered_apps = apps[
     apps["Category"].isin(selected_categories) &
     apps["Type"].astype(str).isin(selected_types) &
-    (apps["Installs"] >= install_min)
+    (apps["Installs"] >= install_min) &
+    (apps["Rating"].fillna(0) >= rating_min)
 ].copy()
 
-filtered_apps = filtered_apps[
-    filtered_apps["Rating"].isna() |
-    (filtered_apps["Rating"] >= rating_min)
-]
-
 if filtered_apps.empty:
-
     st.warning("No applications match your selected filters.")
-
-    if st.button("Clear filters and show all applications"):
-        st.rerun()
-
     st.stop()
 
-
-# Keep only reviews associated with filtered applications
 
 filtered_reviews = reviews[
     reviews["App"].isin(filtered_apps["App"])
@@ -624,13 +717,9 @@ filtered_reviews = reviews[
 # ============================================================
 
 total_apps = len(filtered_apps)
-
 total_categories = filtered_apps["Category"].nunique()
-
 average_rating = filtered_apps["Rating"].mean()
-
 total_installs = filtered_apps["Installs"].sum()
-
 total_review_records = len(filtered_reviews)
 
 positive_percentage = (
@@ -653,11 +742,11 @@ st.markdown(
 )
 
 st.caption(
-    f"Showing {format_number(total_apps)} applications "
-    f"across {total_categories} categories based on your active filters."
+    f"Showing {format_number(total_apps)} applications across "
+    f"{total_categories} categories based on your active filters."
 )
 
-c1,c2,c3,c4 = st.columns(4)
+c1, c2, c3, c4 = st.columns(4)
 
 with c1:
     st.metric("Total Applications", format_number(total_apps))
@@ -675,7 +764,7 @@ with c3:
 with c4:
     st.metric("Recorded Installs", format_number(total_installs))
 
-c5,c6,c7 = st.columns(3)
+c5, c6, c7 = st.columns(3)
 
 with c5:
     st.metric("Customer Reviews", format_number(total_review_records))
@@ -696,38 +785,36 @@ st.divider()
 category_data = (
     filtered_apps.groupby("Category")
     .agg(
-        App_Count=("App","count"),
-        Average_Rating=("Rating","mean"),
-        Total_Installs=("Installs","sum"),
-        Total_Reviews=("Reviews","sum")
+        App_Count=("App", "count"),
+        Average_Rating=("Rating", "mean"),
+        Total_Installs=("Installs", "sum"),
+        Total_Reviews=("Reviews", "sum")
     )
     .reset_index()
-    .sort_values("App_Count",ascending=False)
+    .sort_values("App_Count", ascending=False)
 )
 
 type_data = (
     filtered_apps["Type"]
     .value_counts()
-    .reset_index()
+    .rename_axis("Type")
+    .reset_index(name="App_Count")
 )
-
-type_data.columns = ["Type","App_Count"]
 
 sentiment_counts = (
     filtered_reviews["Sentiment"]
     .value_counts()
-    .reindex(["Positive","Neutral","Negative"],fill_value=0)
-    .reset_index()
+    .reindex(["Positive", "Neutral", "Negative"], fill_value=0)
+    .rename_axis("Sentiment")
+    .reset_index(name="Review_Count")
 )
-
-sentiment_counts.columns = ["Sentiment","Review_Count"]
 
 
 # ============================================================
 # DASHBOARD TABS
 # ============================================================
 
-tab1,tab2,tab3,tab4,tab5,tab6 = st.tabs([
+tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
     "◈ Overview",
     "▦ Market Analysis",
     "★ Ratings & Pricing",
@@ -745,7 +832,7 @@ with tab1:
 
     st.markdown("### Market Performance Overview")
 
-    col1,col2 = st.columns(2)
+    col1, col2 = st.columns(2)
 
     with col1:
 
@@ -755,13 +842,12 @@ with tab1:
             values="App_Count",
             hole=.58,
             title="Free vs Paid Applications",
-            color_discrete_sequence=["#55df87","#e7b65b"]
+            color_discrete_sequence=["#55df87", "#e7b65b"]
         )
 
         fig.update_traces(
             textposition="inside",
-            textinfo="percent+label",
-            hovertemplate="%{label}<br>Applications: %{value:,}<extra></extra>"
+            textinfo="percent+label"
         )
 
         st.plotly_chart(
@@ -771,22 +857,18 @@ with tab1:
 
     with col2:
 
-        top_categories = category_data.head(10)
-
         fig = px.bar(
-            top_categories,
+            category_data.head(10),
             x="App_Count",
             y="Category",
             orientation="h",
-            title="Top 10 Categories by App Count",
+            title="Top Categories by App Count",
             color="App_Count",
             color_continuous_scale="Greens",
-            hover_data=["Average_Rating","Total_Installs"]
+            hover_data=["Average_Rating", "Total_Installs"]
         )
 
-        fig.update_layout(
-            yaxis={"categoryorder":"total ascending"}
-        )
+        fig.update_layout(yaxis={"categoryorder": "total ascending"})
 
         st.plotly_chart(
             style_chart(fig),
@@ -796,23 +878,19 @@ with tab1:
     st.markdown("### Market Highlights")
 
     if not category_data.empty:
-
         best_category = category_data.iloc[0]["Category"]
-
         st.success(
-            f"**Largest category:** {best_category} "
-            f"with {int(category_data.iloc[0]['App_Count']):,} applications."
+            f"**Largest category:** {best_category} with "
+            f"{int(category_data.iloc[0]['App_Count']):,} applications."
         )
 
     best_rated = filtered_apps.dropna(
         subset=["Rating"]
-    ).sort_values("Rating",ascending=False)
+    ).sort_values("Rating", ascending=False)
 
     if not best_rated.empty:
-
         st.info(
-            f"**Highest-rated application in the filtered dataset:** "
-            f"{best_rated.iloc[0]['App']} "
+            f"**Highest-rated application:** {best_rated.iloc[0]['App']} "
             f"({best_rated.iloc[0]['Rating']:.1f}/5)."
         )
 
@@ -825,8 +903,8 @@ with tab1:
 
     st.dataframe(
         filtered_apps[
-            ["App","Category","Rating","Installs","Type"]
-        ].sort_values("Installs",ascending=False).head(10),
+            ["App", "Category", "Rating", "Installs", "Type"]
+        ].sort_values("Installs", ascending=False).head(10),
         use_container_width=True,
         hide_index=True
     )
@@ -840,20 +918,19 @@ with tab2:
 
     st.markdown("### Category Intelligence")
 
-    col1,col2 = st.columns(2)
+    col1, col2 = st.columns(2)
 
     with col1:
 
         fig = px.bar(
             category_data.sort_values(
-                "Total_Installs",ascending=False
+                "Total_Installs", ascending=False
             ).head(12),
             x="Category",
             y="Total_Installs",
             title="Top Categories by Recorded Installs",
             color="Total_Installs",
-            color_continuous_scale="Greens",
-            hover_data=["App_Count","Average_Rating"]
+            color_continuous_scale="Greens"
         )
 
         fig.update_layout(xaxis_tickangle=-45)
@@ -896,7 +973,6 @@ with tab2:
     )
 
     st.divider()
-
     st.markdown("### 🔎 Application Explorer")
 
     search_query = st.text_input(
@@ -907,7 +983,6 @@ with tab2:
     explorer_data = filtered_apps.copy()
 
     if search_query.strip():
-
         explorer_data = explorer_data[
             explorer_data["App"].str.contains(
                 search_query,
@@ -929,15 +1004,15 @@ with tab2:
     )
 
     sort_columns = {
-        "Most Installs":("Installs",False),
-        "Highest Rating":("Rating",False),
-        "Most Reviews":("Reviews",False),
-        "Lowest Rating":("Rating",True),
-        "Lowest Price":("Price",True),
-        "Highest Price":("Price",False)
+        "Most Installs": ("Installs", False),
+        "Highest Rating": ("Rating", False),
+        "Most Reviews": ("Reviews", False),
+        "Lowest Rating": ("Rating", True),
+        "Lowest Price": ("Price", True),
+        "Highest Price": ("Price", False)
     }
 
-    sort_col,ascending = sort_columns[sort_option]
+    sort_col, ascending = sort_columns[sort_option]
 
     explorer_data = explorer_data.sort_values(
         sort_col,
@@ -945,13 +1020,12 @@ with tab2:
         na_position="last"
     )
 
-    st.caption(
-        f"{len(explorer_data):,} matching applications found."
-    )
+    st.caption(f"{len(explorer_data):,} matching applications found.")
 
     st.dataframe(
         explorer_data[
-            ["App","Category","Rating","Reviews","Installs","Type","Price"]
+            ["App", "Category", "Rating", "Reviews",
+             "Installs", "Type", "Price"]
         ].head(100),
         use_container_width=True,
         hide_index=True
@@ -970,7 +1044,7 @@ with tab2:
             explorer_data["App"] == selected_app
         ].iloc[0]
 
-        d1,d2,d3,d4 = st.columns(4)
+        d1, d2, d3, d4 = st.columns(4)
 
         with d1:
             st.metric(
@@ -980,13 +1054,16 @@ with tab2:
             )
 
         with d2:
-            st.metric("Recorded Installs",format_number(app_info["Installs"]))
+            st.metric(
+                "Recorded Installs",
+                format_number(app_info["Installs"])
+            )
 
         with d3:
-            st.metric("Reviews",format_number(app_info["Reviews"]))
+            st.metric("Reviews", format_number(app_info["Reviews"]))
 
         with d4:
-            st.metric("Price",f"${app_info['Price']:.2f}")
+            st.metric("Price", f"${app_info['Price']:.2f}")
 
         st.info(
             f"**{selected_app}** belongs to the "
@@ -1003,13 +1080,11 @@ with tab3:
 
     st.markdown("### Application Ratings & Pricing")
 
-    col1,col2 = st.columns(2)
+    col1, col2 = st.columns(2)
+
+    rating_data = filtered_apps.dropna(subset=["Rating"])
 
     with col1:
-
-        rating_data = filtered_apps.dropna(
-            subset=["Rating"]
-        )
 
         fig = px.histogram(
             rating_data,
@@ -1026,24 +1101,26 @@ with tab3:
 
     with col2:
 
-        fig = px.box(
-            filtered_apps.dropna(subset=["Rating"]),
-            x="Type",
-            y="Rating",
-            color="Type",
-            title="Ratings: Free vs Paid",
-            color_discrete_sequence=["#55df87","#e7b65b"]
-        )
+        if not rating_data.empty:
 
-        st.plotly_chart(
-            style_chart(fig),
-            use_container_width=True
-        )
+            fig = px.box(
+                rating_data,
+                x="Type",
+                y="Rating",
+                color="Type",
+                title="Ratings: Free vs Paid",
+                color_discrete_sequence=["#55df87", "#e7b65b"]
+            )
+
+            st.plotly_chart(
+                style_chart(fig),
+                use_container_width=True
+            )
 
     st.markdown("### Paid Application Pricing")
 
     paid = filtered_apps[
-        (filtered_apps["Type"].astype(str).str.lower() == "paid") &
+        (filtered_apps["Type"].str.lower() == "paid") &
         (filtered_apps["Price"] > 0)
     ]
 
@@ -1065,8 +1142,8 @@ with tab3:
         st.markdown("### Most Expensive Applications")
 
         st.dataframe(
-            paid.sort_values("Price",ascending=False)[
-                ["App","Category","Price","Rating","Installs"]
+            paid.sort_values("Price", ascending=False)[
+                ["App", "Category", "Price", "Rating", "Installs"]
             ].head(15),
             use_container_width=True,
             hide_index=True
@@ -1078,7 +1155,6 @@ with tab3:
         )
 
     else:
-
         st.info("No paid applications match the current filters.")
 
     st.markdown("### Rating Summary")
@@ -1086,9 +1162,9 @@ with tab3:
     st.dataframe(
         filtered_apps.groupby("Type")
         .agg(
-            Applications=("App","count"),
-            Average_Rating=("Rating","mean"),
-            Average_Price=("Price","mean")
+            Applications=("App", "count"),
+            Average_Rating=("Rating", "mean"),
+            Average_Price=("Price", "mean")
         )
         .round(2)
         .reset_index(),
@@ -1111,7 +1187,7 @@ with tab4:
 
     else:
 
-        col1,col2 = st.columns(2)
+        col1, col2 = st.columns(2)
 
         with col1:
 
@@ -1123,9 +1199,9 @@ with tab4:
                 title="Customer Sentiment Distribution",
                 color="Sentiment",
                 color_discrete_map={
-                    "Positive":"#55df87",
-                    "Neutral":"#e7b65b",
-                    "Negative":"#e66c6c"
+                    "Positive": "#55df87",
+                    "Neutral": "#e7b65b",
+                    "Negative": "#e66c6c"
                 }
             )
 
@@ -1143,9 +1219,9 @@ with tab4:
                 title="Review Sentiment Count",
                 color="Sentiment",
                 color_discrete_map={
-                    "Positive":"#55df87",
-                    "Neutral":"#e7b65b",
-                    "Negative":"#e66c6c"
+                    "Positive": "#55df87",
+                    "Neutral": "#e7b65b",
+                    "Negative": "#e66c6c"
                 }
             )
 
@@ -1173,7 +1249,7 @@ with tab4:
 
         selected_sentiment = st.selectbox(
             "Filter reviews by sentiment",
-            ["All","Positive","Neutral","Negative"]
+            ["All", "Positive", "Neutral", "Negative"]
         )
 
         review_search = st.text_input(
@@ -1184,13 +1260,11 @@ with tab4:
         review_data = filtered_reviews.copy()
 
         if selected_sentiment != "All":
-
             review_data = review_data[
                 review_data["Sentiment"] == selected_sentiment
             ]
 
         if review_search.strip():
-
             review_data = review_data[
                 review_data["Translated_Review"].str.contains(
                     review_search,
@@ -1203,7 +1277,7 @@ with tab4:
 
         st.dataframe(
             review_data[
-                ["App","Translated_Review","VADER_Score","Sentiment"]
+                ["App", "Translated_Review", "VADER_Score", "Sentiment"]
             ].head(150),
             use_container_width=True,
             hide_index=True
@@ -1226,26 +1300,23 @@ with tab5:
     popular_low_rated = filtered_apps[
         (filtered_apps["Installs"] >= 100000) &
         (filtered_apps["Rating"] < 4.0)
-    ].sort_values("Installs",ascending=False)
+    ].sort_values("Installs", ascending=False)
 
     strong_apps = filtered_apps[
         (filtered_apps["Rating"] >= 4.5) &
         (filtered_apps["Reviews"] >= 1000)
-    ].sort_values("Reviews",ascending=False)
+    ].sort_values("Reviews", ascending=False)
 
-    col1,col2 = st.columns(2)
+    col1, col2 = st.columns(2)
 
     with col1:
 
         st.markdown("#### ⚠️ Popular Apps Needing Attention")
-
-        st.caption(
-            "At least 100K recorded installs and ratings below 4."
-        )
+        st.caption("At least 100K recorded installs and ratings below 4.")
 
         st.dataframe(
             popular_low_rated[
-                ["App","Category","Rating","Installs"]
+                ["App", "Category", "Rating", "Installs"]
             ].head(15),
             use_container_width=True,
             hide_index=True
@@ -1254,38 +1325,34 @@ with tab5:
     with col2:
 
         st.markdown("#### ✨ Strong Customer Performance")
-
-        st.caption(
-            "Ratings of at least 4.5 and 1,000 or more reviews."
-        )
+        st.caption("Ratings of at least 4.5 and 1,000 or more reviews.")
 
         st.dataframe(
             strong_apps[
-                ["App","Category","Rating","Reviews"]
+                ["App", "Category", "Rating", "Reviews"]
             ].head(15),
             use_container_width=True,
             hide_index=True
         )
 
     st.divider()
-
     st.markdown("### Category Sentiment Intelligence")
 
     app_sentiment = (
         filtered_reviews.groupby("App")
         .agg(
-            Average_Sentiment=("VADER_Score","mean"),
-            Review_Count=("VADER_Score","count")
+            Average_Sentiment=("VADER_Score", "mean"),
+            Review_Count=("VADER_Score", "count")
         )
         .reset_index()
     )
 
     app_sentiment = app_sentiment[
-        app_sentiment["Review_Count"] >= 10
+        app_sentiment["Review_Count"] >= 5
     ]
 
     app_sentiment = app_sentiment.merge(
-        filtered_apps[["App","Category"]],
+        filtered_apps[["App", "Category"]],
         on="App",
         how="inner"
     )
@@ -1293,11 +1360,11 @@ with tab5:
     category_sentiment = (
         app_sentiment.groupby("Category")
         .agg(
-            Average_Sentiment=("Average_Sentiment","mean"),
-            Apps_Analyzed=("App","nunique")
+            Average_Sentiment=("Average_Sentiment", "mean"),
+            Apps_Analyzed=("App", "nunique")
         )
         .reset_index()
-        .sort_values("Average_Sentiment",ascending=False)
+        .sort_values("Average_Sentiment", ascending=False)
     )
 
     if not category_sentiment.empty:
@@ -1325,38 +1392,28 @@ with tab5:
         )
 
     else:
-
-        st.info(
-            "There are not enough reviews per application "
-            "to calculate category sentiment."
-        )
+        st.info("Not enough reviews to calculate category sentiment.")
 
     st.divider()
-
     st.markdown("### Automated Business Summary")
 
     if not category_data.empty:
-
         leading = category_data.iloc[0]
-
         st.success(
             f"**Market leader by application count:** {leading['Category']}."
         )
 
     if not strong_apps.empty:
-
         st.info(
-            f"**Strong performers identified:** "
-            f"{len(strong_apps):,} applications meet the selected "
-            f"rating and review criteria."
+            f"**Strong performers identified:** {len(strong_apps):,} "
+            "applications meet the selected criteria."
         )
 
     if not popular_low_rated.empty:
-
         st.warning(
             f"**Potential improvement opportunities:** "
             f"{len(popular_low_rated):,} popular applications "
-            f"have ratings below 4."
+            "have ratings below 4."
         )
 
 
@@ -1434,19 +1491,18 @@ with tab6:
     )
 
     st.divider()
-
     st.markdown("### Export Summary")
 
-    e1,e2,e3 = st.columns(3)
+    e1, e2, e3 = st.columns(3)
 
     with e1:
-        st.metric("Applications",format_number(len(filtered_apps)))
+        st.metric("Applications", format_number(len(filtered_apps)))
 
     with e2:
-        st.metric("Reviews",format_number(len(filtered_reviews)))
+        st.metric("Reviews", format_number(len(filtered_reviews)))
 
     with e3:
-        st.metric("Categories",category_data["Category"].nunique())
+        st.metric("Categories", category_data["Category"].nunique())
 
 
 # ============================================================
@@ -1466,18 +1522,12 @@ st.html("""
     <span style="color:#65e990;font-weight:700;letter-spacing:2px;">
         APPMARKET INTELLIGENCE
     </span>
-
     <br>
-
     Google Play Store Market & Sentiment Analytics
-
     <br>
-
     Built with Python, Pandas, Plotly, VADER and Streamlit
-
     <br>
-
     Educational data analytics project. Findings depend on the
-    uploaded datasets and are not official Google Play Store statistics.
+    selected dataset and are not official Google Play Store statistics.
 </div>
 """)
