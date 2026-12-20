@@ -447,7 +447,7 @@ def render_system_status(data_mode, apps, reviews):
     app_count = len(apps)
     review_count = len(reviews)
 
-    st.markdown(
+    st.html(
         f"""
         <div class="system-panel">
             <div class="system-header">
@@ -496,8 +496,7 @@ def render_system_status(data_mode, apps, reviews):
 
             </div>
         </div>
-        """,
-        unsafe_allow_html=True
+        """
     )
 
 
