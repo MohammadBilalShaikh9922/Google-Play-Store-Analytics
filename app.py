@@ -409,13 +409,13 @@ with st.sidebar:
     )
 
 
+
 # ============================================================
 # EMPTY STATE
 # ============================================================
 
 if apps_file is None or reviews_file is None:
 
-    
     st.html("""
     <div style="
         text-align: center;
@@ -425,14 +425,14 @@ if apps_file is None or reviews_file is None:
         border: 1px solid rgba(101, 233, 144, 0.20);
         border-radius: 20px;
     ">
-    
+
         <div style="
             font-size: 55px;
             margin-bottom: 18px;
         ">
             📊
         </div>
-    
+
         <h2 style="
             color: #eaffef;
             font-size: 27px;
@@ -441,7 +441,7 @@ if apps_file is None or reviews_file is None:
         ">
             Welcome to AppMarket Intelligence
         </h2>
-    
+
         <p style="
             color: #a9c3af;
             font-size: 15px;
@@ -453,7 +453,7 @@ if apps_file is None or reviews_file is None:
             to activate your analytics workspace and discover meaningful
             market insights.
         </p>
-    
+
         <div style="
             display: inline-block;
             margin-top: 25px;
@@ -467,30 +467,16 @@ if apps_file is None or reviews_file is None:
         ">
             ● WAITING FOR DATASETS
         </div>
-    
+
     </div>
     """)
 
-
-        <div style="font-size:45px;">📊</div>
-
-        <h2 style="color:#eaffef;">
-            Welcome to AppMarket Intelligence
-        </h2>
-
-        <p style="color:#a9c3af;">
-            Upload both Google Play Store CSV datasets from the sidebar
-            to activate the analytics workspace.
-        </p>
-
-        <p style="color:#65e990;font-size:13px;">
-            Waiting for application and customer review datasets...
-        </p>
-
-    </div>
-    """, unsafe_allow_html=True)
-
     st.stop()
+
+
+# ============================================================
+# LOAD DATA
+# ============================================================
 
 
 # ============================================================
