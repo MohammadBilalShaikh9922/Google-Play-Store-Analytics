@@ -338,7 +338,7 @@ def format_number(number):
 # HERO HEADER
 # ============================================================
 
-st.markdown("""
+st.html("""
 <div class="hero">
 
     <div class="hero-tag">
@@ -361,7 +361,7 @@ st.markdown("""
     </div>
 
 </div>
-""", unsafe_allow_html=True)
+""")
 
 
 # ============================================================
