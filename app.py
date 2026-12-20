@@ -435,11 +435,12 @@ def render_animated_kpis(items, columns=4):
             )
 
 
+
 def render_system_status(data_mode, apps, reviews):
+    """Display the current dashboard and dataset processing status."""
 
     source_name = (
-        "DEMO DATASET"
-        if data_mode == "Sample Data"
+        "DEMO DATASET" if data_mode == "Sample Data"
         else "CUSTOM DATASET"
     )
 
@@ -459,7 +460,7 @@ def render_system_status(data_mode, apps, reviews):
                     </div>
                 </div>
                 <div class="system-online">
-                    ● OPERATIONAL
+                    <span></span> OPERATIONAL
                 </div>
             </div>
 
