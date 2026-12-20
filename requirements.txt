@@ -7,6 +7,6 @@ scikit-learn
 nltk
 vaderSentiment
 wordcloud
-streamlit
+streamlit>=1.40.0
 openpyxl
 jupyter
