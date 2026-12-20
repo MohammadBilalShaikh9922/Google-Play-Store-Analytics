@@ -1079,7 +1079,7 @@ with tab6:
 
 st.divider()
 
-st.markdown("""
+st.html("""
 <div style="
     text-align:center;
     color:#789582;
@@ -1105,4 +1105,4 @@ st.markdown("""
     supplied datasets and are not official Google Play Store statistics.
 
 </div>
-""", unsafe_allow_html=True)
+""")
