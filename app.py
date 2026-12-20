@@ -10,7 +10,8 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import io
-
+import html
+import streamlit.components.v1 as components
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 
 
@@ -249,6 +250,125 @@ h1, h2, h3 {
     color: var(--muted);
 }
 
+
+/* FUTURISTIC SYSTEM STATUS PANEL */
+
+.system-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    margin: 20px 0 28px;
+    border: 1px solid rgba(85,223,135,.25);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 90% 0%,
+        rgba(85,223,135,.10), transparent 35%),
+        linear-gradient(135deg,#102219,#09140d);
+    box-shadow: 0 12px 35px rgba(0,0,0,.18);
+}
+
+.system-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.system-eyebrow {
+    color: #55DF87;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.system-title {
+    color: #E8F7EC;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.system-online {
+    padding: 8px 13px;
+    border: 1px solid rgba(85,223,135,.35);
+    border-radius: 30px;
+    background: rgba(85,223,135,.08);
+    color: #7CF5A0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.system-online span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #55DF87;
+    box-shadow: 0 0 10px #55DF87;
+    animation: systemPulse 1.5s infinite;
+}
+
+.system-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 12px;
+}
+
+.system-item {
+    padding: 15px;
+    background: rgba(0,0,0,.18);
+    border: 1px solid rgba(85,223,135,.13);
+    border-radius: 12px;
+}
+
+.system-label {
+    color: #91AB99;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.system-value {
+    color: #E8F7EC;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.system-check {
+    color: #55DF87;
+    font-size: 12px;
+}
+
+.system-detail {
+    color: #789582;
+    font-size: 9px;
+    letter-spacing: .7px;
+    margin-top: 7px;
+}
+
+@keyframes systemPulse {
+    50% { opacity: .35; }
+}
+
+@media(max-width: 768px) {
+    .system-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .system-panel {
+        padding: 17px;
+    }
+}
+
+
 @media (max-width: 768px) {
     .hero {
         padding: 25px 20px;
@@ -270,6 +390,113 @@ h1, h2, h3 {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* ADVANCED APPLICATION EXPLORER */
+
+.app-explorer-card {
+    min-height: 220px;
+    padding: 19px;
+    margin: 5px 0 14px;
+    border: 1px solid rgba(85,223,135,.22);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 100% 0%,
+        rgba(85,223,135,.10), transparent 42%),
+        linear-gradient(145deg,#13271a,#0a150e);
+    transition: all .25s ease;
+    box-shadow: 0 8px 22px rgba(0,0,0,.15);
+}
+
+.app-explorer-card:hover {
+    transform: translateY(-4px);
+    border-color: #55DF87;
+    box-shadow: 0 0 22px rgba(85,223,135,.13);
+}
+
+.app-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.app-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    color: #082010;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    background: linear-gradient(135deg,#9BFFB7,#35C96A);
+    box-shadow: 0 0 15px rgba(85,223,135,.2);
+}
+
+.app-type {
+    color: #75E99A;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 9px;
+    border: 1px solid rgba(85,223,135,.2);
+    border-radius: 20px;
+    background: rgba(85,223,135,.06);
+}
+
+.app-card-name {
+    color: #F0FFF3;
+    font-family: 'Space Grotesk',sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.app-card-category {
+    color: #91AB99;
+    font-size: 10px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+.app-card-rating {
+    color: #9BFFB7;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.app-card-divider {
+    height: 1px;
+    margin: 15px 0;
+    background: rgba(85,223,135,.13);
+}
+
+.app-card-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px;
+}
+
+.app-stat-label {
+    color: #789582;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .7px;
+}
+
+.app-stat-value {
+    color: #DDF9E4;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -321,6 +548,251 @@ def style_chart(fig, height=400):
         )
     )
     return fig
+
+
+# ============================================================
+# FUTURISTIC DASHBOARD COMPONENTS
+# ============================================================
+
+def render_animated_kpis(items, columns=4):
+    """
+    Render animated KPI cards.
+    Each item: label, value, decimals, suffix.
+    """
+
+    cards_html = ""
+
+    for item in items:
+        label = html.escape(str(item["label"]))
+        value = float(item["value"])
+        decimals = int(item.get("decimals", 0))
+        suffix = html.escape(str(item.get("suffix", "")))
+
+        cards_html += f"""
+        <div class="kpi-card">
+            <div class="kpi-label">{label}</div>
+            <div class="kpi-value"
+                 data-target="{value}"
+                 data-decimals="{decimals}"
+                 data-suffix="{suffix}">
+                0
+            </div>
+            <div class="kpi-indicator">
+                <span class="kpi-dot"></span>
+                LIVE ANALYTICS
+            </div>
+        </div>
+        """
+
+    component_html = f"""
+    <html>
+    <head>
+    <style>
+        * {{ box-sizing: border-box; }}
+
+        body {{
+            margin: 0;
+            background: transparent;
+            font-family: Arial, sans-serif;
+            color: #E8F7EC;
+        }}
+
+        .kpi-grid {{
+            display: grid;
+            grid-template-columns: repeat({columns}, minmax(0, 1fr));
+            gap: 12px;
+            padding: 4px 2px 12px;
+        }}
+
+        .kpi-card {{
+            min-width: 0;
+            padding: 19px 16px;
+            border-radius: 15px;
+            border: 1px solid rgba(85,223,135,.25);
+            background:
+                radial-gradient(circle at 90% 0%,
+                rgba(85,223,135,.12), transparent 55%),
+                linear-gradient(145deg,#14291b,#09140d);
+            box-shadow: 0 8px 22px rgba(0,0,0,.18);
+            transition: .25s ease;
+            animation: cardIn .65s ease both;
+        }}
+
+        .kpi-card:hover {{
+            border-color: #55DF87;
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(85,223,135,.13);
+        }}
+
+        .kpi-label {{
+            color: #A8C0AE;
+            font-size: 12px;
+            font-weight: 600;
+            min-height: 30px;
+            line-height: 1.5;
+        }}
+
+        .kpi-value {{
+            color: #72F29A;
+            font-size: clamp(20px, 2.5vw, 30px);
+            font-weight: 700;
+            margin: 8px 0;
+            letter-spacing: -.8px;
+            overflow-wrap: anywhere;
+            text-shadow: 0 0 14px rgba(85,223,135,.2);
+        }}
+
+        .kpi-indicator {{
+            color: #789582;
+            font-size: 9px;
+            letter-spacing: 1.4px;
+            font-weight: 700;
+        }}
+
+        .kpi-dot {{
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #55DF87;
+            margin-right: 5px;
+            box-shadow: 0 0 8px #55DF87;
+            animation: pulse 1.5s infinite;
+        }}
+
+        @keyframes pulse {{
+            0%,100% {{ opacity: 1; }}
+            50% {{ opacity: .35; }}
+        }}
+
+        @keyframes cardIn {{
+            from {{ opacity: 0; transform: translateY(12px); }}
+            to {{ opacity: 1; transform: translateY(0); }}
+        }}
+
+        @media(max-width: 650px) {{
+            .kpi-grid {{
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }}
+        }}
+
+        @media(prefers-reduced-motion: reduce) {{
+            *, *::before, *::after {{
+                animation: none !important;
+                transition: none !important;
+            }}
+        }}
+    </style>
+    </head>
+
+    <body>
+        <div class="kpi-grid">
+            {cards_html}
+        </div>
+
+        <script>
+            document.querySelectorAll(".kpi-value").forEach((element) => {{
+                const target = Number(element.dataset.target);
+                const decimals = Number(element.dataset.decimals);
+                const suffix = element.dataset.suffix || "";
+                const duration = 1300;
+                const start = performance.now();
+
+                function animate(now) {{
+                    const progress = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = target * eased;
+
+                    element.textContent =
+                        current.toLocaleString("en-US", {{
+                            maximumFractionDigits: decimals,
+                            minimumFractionDigits: decimals
+                        }}) + suffix;
+
+                    if (progress < 1) {{
+                        requestAnimationFrame(animate);
+                    }}
+                }}
+
+                requestAnimationFrame(animate);
+            }});
+        </script>
+    </body>
+    </html>
+    """
+
+    components.html(
+        component_html,
+        height=145 if columns <= 4 else 270,
+        scrolling=False
+    )
+
+
+def render_system_status(data_mode, apps, reviews):
+    """Display the current dashboard and dataset processing status."""
+
+    source_name = (
+        "DEMO DATASET" if data_mode == "Sample Data"
+        else "CUSTOM DATASET"
+    )
+
+    source_color = "#55DF87"
+    app_count = len(apps)
+    review_count = len(reviews)
+
+    st.markdown(
+        f"""
+        <div class="system-panel">
+            <div class="system-header">
+                <div>
+                    <div class="system-eyebrow">
+                        SYSTEM MONITOR / APPMARKET CORE
+                    </div>
+                    <div class="system-title">
+                        Intelligence System Status
+                    </div>
+                </div>
+                <div class="system-online">
+                    <span></span> OPERATIONAL
+                </div>
+            </div>
+
+            <div class="system-grid">
+
+                <div class="system-item">
+                    <div class="system-label">DATA CONNECTION</div>
+                    <div class="system-value">
+                        <span class="system-check">●</span> CONNECTED
+                    </div>
+                    <div class="system-detail">{source_name}</div>
+                </div>
+
+                <div class="system-item">
+                    <div class="system-label">SENTIMENT ENGINE</div>
+                    <div class="system-value">
+                        <span class="system-check">●</span> ACTIVE
+                    </div>
+                    <div class="system-detail">VADER NLP PROCESSOR</div>
+                </div>
+
+                <div class="system-item">
+                    <div class="system-label">APPLICATION RECORDS</div>
+                    <div class="system-value">{app_count:,}</div>
+                    <div class="system-detail">RECORDS AVAILABLE</div>
+                </div>
+
+                <div class="system-item">
+                    <div class="system-label">REVIEW RECORDS</div>
+                    <div class="system-value">{review_count:,}</div>
+                    <div class="system-detail">RECORDS AVAILABLE</div>
+                </div>
+
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
 
 
 # ============================================================
@@ -744,6 +1216,12 @@ if demo_mode:
 
 
 # ============================================================
+# SYSTEM STATUS MONITOR
+# ============================================================
+
+render_system_status(data_mode, apps, reviews)
+
+# ============================================================
 # SMART FILTERS
 # ============================================================
 
@@ -838,8 +1316,9 @@ paid_count = (
 ).sum()
 
 
+
 # ============================================================
-# KPI DASHBOARD
+# KPI DASHBOARD — ANIMATED
 # ============================================================
 
 st.markdown(
@@ -852,37 +1331,45 @@ st.caption(
     f"{total_categories} categories based on your active filters."
 )
 
-c1, c2, c3, c4 = st.columns(4)
+render_animated_kpis([
+    {
+        "label": "Total Applications",
+        "value": total_apps
+    },
+    {
+        "label": "Market Categories",
+        "value": total_categories
+    },
+    {
+        "label": "Average Rating",
+        "value": average_rating if pd.notna(average_rating) else 0,
+        "decimals": 2,
+        "suffix": " / 5"
+    },
+    {
+        "label": "Recorded Installs",
+        "value": total_installs
+    }
+], columns=4)
 
-with c1:
-    st.metric("Total Applications", format_number(total_apps))
-
-with c2:
-    st.metric("Market Categories", total_categories)
-
-with c3:
-    st.metric(
-        "Average Rating",
-        f"{average_rating:.2f} / 5"
-        if pd.notna(average_rating) else "N/A"
-    )
-
-with c4:
-    st.metric("Recorded Installs", format_number(total_installs))
-
-c5, c6, c7 = st.columns(3)
-
-with c5:
-    st.metric("Customer Reviews", format_number(total_review_records))
-
-with c6:
-    st.metric("Positive Sentiment", f"{positive_percentage:.1f}%")
-
-with c7:
-    st.metric("Paid Applications", int(paid_count))
+render_animated_kpis([
+    {
+        "label": "Customer Reviews",
+        "value": total_review_records
+    },
+    {
+        "label": "Positive Sentiment",
+        "value": positive_percentage,
+        "decimals": 1,
+        "suffix": "%"
+    },
+    {
+        "label": "Paid Applications",
+        "value": paid_count
+    }
+], columns=3)
 
 st.divider()
-
 
 # ============================================================
 # PREPARE ANALYTICS
@@ -1126,7 +1613,153 @@ with tab2:
         na_position="last"
     )
 
-    st.caption(f"{len(explorer_data):,} matching applications found.")
+    
+    st.caption(
+        f"◈ {len(explorer_data):,} matching applications found."
+    )
+    
+    # Premium application cards
+    st.markdown("#### Application Market Cards")
+    
+    if explorer_data.empty:
+    
+        st.info("No applications match your search.")
+    
+    else:
+    
+        display_data = explorer_data.head(12).reset_index(drop=True)
+    
+        for start in range(0, len(display_data), 3):
+    
+            card_columns = st.columns(3)
+    
+            for offset, column in enumerate(card_columns):
+    
+                index = start + offset
+    
+                if index >= len(display_data):
+                    continue
+    
+                app = display_data.iloc[index]
+    
+                app_name = html.escape(str(app["App"]))
+                category = html.escape(str(app["Category"]))
+                app_type = html.escape(str(app["Type"]))
+    
+                rating = (
+                    f"{app['Rating']:.1f} / 5"
+                    if pd.notna(app["Rating"]) else "Not rated"
+                )
+    
+                price = (
+                    "FREE"
+                    if app["Price"] == 0
+                    else f"${app['Price']:.2f}"
+                )
+    
+                installs = format_number(app["Installs"])
+                review_count = format_number(app["Reviews"])
+    
+                with column:
+    
+                    st.markdown(
+                        f"""
+                        <div class="app-explorer-card">
+    
+                            <div class="app-card-top">
+                                <div class="app-icon">APP</div>
+                                <div class="app-type">{app_type.upper()}</div>
+                            </div>
+    
+                            <div class="app-card-name">{app_name}</div>
+    
+                            <div class="app-card-category">{category}</div>
+    
+                            <div class="app-card-rating">
+                                ★ {rating}
+                            </div>
+    
+                            <div class="app-card-divider"></div>
+    
+                            <div class="app-card-stats">
+    
+                                <div>
+                                    <div class="app-stat-label">INSTALLS</div>
+                                    <div class="app-stat-value">{installs}</div>
+                                </div>
+    
+                                <div>
+                                    <div class="app-stat-label">REVIEWS</div>
+                                    <div class="app-stat-value">{review_count}</div>
+                                </div>
+    
+                                <div>
+                                    <div class="app-stat-label">PRICE</div>
+                                    <div class="app-stat-value">{price}</div>
+                                </div>
+    
+                            </div>
+    
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
+    
+        if len(explorer_data) > 12:
+            st.caption(
+                "Showing the first 12 application cards. "
+                "Use the selector below to inspect any matching application."
+            )
+    
+        with st.expander("View complete application results table"):
+            st.dataframe(
+                explorer_data[
+                    ["App", "Category", "Rating", "Reviews",
+                     "Installs", "Type", "Price"]
+                ],
+                use_container_width=True,
+                hide_index=True
+            )
+    
+        st.divider()
+        st.markdown("#### Application Details")
+    
+        selected_app = st.selectbox(
+            "Select an application to inspect",
+            explorer_data["App"].tolist()
+        )
+    
+        app_info = explorer_data[
+            explorer_data["App"] == selected_app
+        ].iloc[0]
+    
+        d1, d2, d3, d4 = st.columns(4)
+    
+        with d1:
+            st.metric(
+                "Rating",
+                f"{app_info['Rating']:.2f}/5"
+                if pd.notna(app_info["Rating"]) else "N/A"
+            )
+    
+        with d2:
+            st.metric(
+                "Recorded Installs",
+                format_number(app_info["Installs"])
+            )
+    
+        with d3:
+            st.metric("Reviews", format_number(app_info["Reviews"]))
+    
+        with d4:
+            st.metric("Price", f"${app_info['Price']:.2f}")
+    
+        st.info(
+            f"**{selected_app}** belongs to the "
+            f"**{app_info['Category']}** category and is listed as "
+            f"**{app_info['Type']}**."
+        )
+
 
     st.dataframe(
         explorer_data[
