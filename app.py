@@ -313,7 +313,14 @@ def load_apps(file_bytes):
         df["Type"] = np.where(df["Price"] > 0, "Paid", "Free")
 
     df["Type"] = df["Type"].fillna(
-        np.where(df["Price"] > 0, "Paid", "Free")
+        pd.Series(
+            np.where(
+                df["Price"].astype(str).str.contains("0", regex=False),
+                "Free",
+                "Paid"
+            ),
+            index=df.index
+        )
     )
 
     df = df.sort_values(
